@@ -2,7 +2,7 @@
 
 A personal portfolio that looks and works like a computer desktop. Recruiters land on a short welcome card, then a desktop with **About Me** open. Each project opens **inside a window** as the real, live site, with an info panel beside it. Nothing opens in a new tab unless you ask it to.
 
-Live site: _added at launch_
+Live site: **https://anthony-ware-portfolio.vercel.app**
 
 ## What's on the desktop
 
