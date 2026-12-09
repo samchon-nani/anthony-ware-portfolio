@@ -243,3 +243,5 @@ D18: The code is public on GitHub as one fresh starting commit. Personal details
 The repo was connected to Vercel, which deploys every change automatically. The full browser test suite was then run against the live site, and all 123 tests passed.
 
 **Live site:** https://anthony-ware-portfolio.vercel.app
+
+**Card Log guest demo (9 Dec 2026):** the no-login demo from D10 shipped, so Card Log now opens it live in its window instead of the screenshot walkthrough.

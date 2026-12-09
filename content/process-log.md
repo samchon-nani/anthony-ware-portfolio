@@ -205,6 +205,8 @@ The repo was connected to Vercel, which deploys every change automatically. The 
 
 **Live site:** https://anthony-ware-portfolio.vercel.app
 
+**Card Log guest demo (9 Dec 2026):** the no-login demo from D10 shipped, so Card Log now opens it live in its window instead of the screenshot walkthrough.
+
 ## All decisions
 
 - **D1.** Run the project as idea, design, prototype, build. *Why:* it mirrors a real client process and becomes a portfolio piece. *Made by:* me.
