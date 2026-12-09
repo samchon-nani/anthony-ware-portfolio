@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Card Log screenshot, coming soon: Planned: drag cards between columns">
+<rect width="800" height="500" fill="#e9eef8"/>
+<rect x="0.5" y="0.5" width="799" height="499" fill="none" stroke="#121826" stroke-opacity="0.08"/>
+<text x="400" y="235" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="28" font-weight="800" fill="#121826">Card Log screenshot: coming soon</text>
+<text x="400" y="278" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="20" font-weight="600" fill="#3d4556">Planned: drag cards between columns</text>
+</svg>

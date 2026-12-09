@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Northwind project window, waking up</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./proto.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2f5fb3}a:hover{color:#16324f}
+</style>
+</helmet>
+<div class="awd" style="width: 1440px; height: 900px; position: relative; overflow: hidden; font-family: Manrope, system-ui, sans-serif">
+<dc-import name="Desktop" windows="About Me|Northwind API" active="Northwind API" hint-size="1440px,900px"></dc-import>
+
+<section class="win" aria-label="Northwind API" style="position: absolute; left: 170px; top: 40px; width: 1110px">
+<div class="win-bar"><a class="win-dot dot-close" aria-label="Close" href="Home.dc.html"></a><button class="win-dot dot-min" aria-label="Minimize"></button><button class="win-dot dot-max" aria-label="Maximize"></button><span class="win-title">Northwind API</span></div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 300px; height: 690px">
+
+<div style="position: relative; background: #f4f6fa; display: grid; place-items: center; padding: 32px">
+<div style="width: 420px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<div style="width: 64px; height: 64px; border-radius: 50%; border: 6px solid #dfe5ef; border-top-color: #e0553a"></div>
+<p style="margin: 0; font-size: 20px; font-weight: 800; color: #121826">Waking up the API…</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3d4556">The free server sleeps when nobody's using it. This usually takes a few seconds.</p>
+</div>
+<p style="position: absolute; left: 32px; right: 32px; bottom: 20px; margin: 0; padding: 10px 14px; border-radius: 10px; background: #ffffff; border: 1px solid rgba(18,24,38,0.08); font-size: 13px; line-height: 1.45; font-weight: 600; color: #3d4556">Prototype stand-in for Northwind's own wake-up screen. The window counts it as loaded, so the embed fallback doesn't appear.</p>
+</div>
+
+<aside class="pw-panel" style="overflow: auto">
+<h3>Northwind API</h3>
+<div><p class="pw-label">What it is</p>A read-only product catalog API with interactive docs and a separate front end, built on Microsoft's sample Northwind database.</div>
+<div><p class="pw-label">Why I built it</p>To practice building and testing API calls correctly from a fresh start, and to go deeper with Laravel, using a ready-made database so I could focus on the API.</div>
+<div><p class="pw-label">What it shows</p>A versioned Laravel REST API with filtering, pagination, validation, rate limiting, PHPUnit tests and Swagger docs, deployed with Docker.</div>
+<div><p class="pw-label">Heads up</p>The free server sleeps, so the first load can take a few seconds.</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="chip">Laravel 13</span><span class="chip">PHP</span><span class="chip">PostgreSQL</span><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Swagger</span><span class="chip">Docker</span></div>
+<div style="display: flex; gap: 8px 16px; flex-wrap: wrap"><a href="https://northwind-api-frontend-iota.vercel.app/">Open in new tab</a><a href="https://github.com/samchon-nani/northwind-api">API repo</a><a href="https://github.com/samchon-nani/northwind-api-frontend">Front-end repo</a></div>
+</aside>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

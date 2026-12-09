@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Desktop with About Me</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./proto.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2f5fb3}a:hover{color:#16324f}
+</style>
+</helmet>
+<div class="awd" style="width: 1440px; height: 900px; position: relative; overflow: hidden; font-family: Manrope, system-ui, sans-serif">
+<dc-import name="Desktop" windows="About Me" active="About Me" hint-size="1440px,900px"></dc-import>
+
+<section class="win" aria-label="About Me" style="position: absolute; left: 170px; top: 56px; width: 1090px">
+<div class="win-bar"><button class="win-dot dot-close" aria-label="Close"></button><button class="win-dot dot-min" aria-label="Minimize"></button><button class="win-dot dot-max" aria-label="Maximize"></button><span class="win-title">About Me</span></div>
+<div style="padding: 32px 36px 32px; display: flex; flex-direction: column; gap: 24px">
+
+<div style="display: flex; gap: 24px; align-items: center">
+<div style="width: 96px; height: 96px; flex: none; border-radius: 26px; display: grid; place-items: center; background: linear-gradient(140deg, #f29a6b, #4d7fc9); color: #ffffff; font-size: 34px; font-weight: 800">AW</div>
+<div>
+<h1 style="margin: 0; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; color: #121826">Anthony Ware</h1>
+<p style="margin: 8px 0 0; font-size: 19px; font-weight: 600; color: #2f5fb3">Full stack web developer who builds with AI</p>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3d4556">I build websites, web apps and mobile apps, mostly in TypeScript and React with Laravel on the back end. For four-plus years at Midwestern Interactive I built and maintained client work end to end, from a Next.js marketing site to a payments web app and a React Native app. For the last two years I've shipped with Claude Code and Cursor, and I review and test every change they make.</p>
+<div>
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #4a5263">Highlights</p>
+<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; color: #3d4556; display: flex; flex-direction: column; gap: 6px">
+<li>Cut a redesigned section's build time from about a week to a day, using Claude Code connected to Figma and GitHub.</li>
+<li>Extended a payments web app to support organizations, with more than 500 in the system, plus Stripe subscriptions and a HubSpot integration.</li>
+<li>Fixed offline and load problems in a mobile app used by thousands of students at events across the country.</li>
+</ul>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; border-radius: 16px; background: rgba(255,255,255,0.7); border: 1px solid rgba(18,24,38,0.08)">
+<p style="margin: 0; font-size: 13px; font-weight: 600; color: #4a5263">Skills</p>
+<div><p style="margin: 0; font-size: 13px; font-weight: 700; color: #121826">Front end</p><p style="margin: 2px 0 0; font-size: 14px; line-height: 1.45; color: #3d4556">React, Next.js, TypeScript, Vue, Tailwind CSS</p></div>
+<div><p style="margin: 0; font-size: 13px; font-weight: 700; color: #121826">Back end</p><p style="margin: 2px 0 0; font-size: 14px; line-height: 1.45; color: #3d4556">Laravel, PHP, MySQL, PostgreSQL, REST APIs</p></div>
+<div><p style="margin: 0; font-size: 13px; font-weight: 700; color: #121826">Mobile</p><p style="margin: 2px 0 0; font-size: 14px; line-height: 1.45; color: #3d4556">React Native, Expo, App Store and Google Play releases</p></div>
+<div><p style="margin: 0; font-size: 13px; font-weight: 700; color: #121826">Testing</p><p style="margin: 2px 0 0; font-size: 14px; line-height: 1.45; color: #3d4556">Jest, Playwright, PHPUnit, Storybook</p></div>
+<div><p style="margin: 0; font-size: 13px; font-weight: 700; color: #121826">AI tools</p><p style="margin: 2px 0 0; font-size: 14px; line-height: 1.45; color: #3d4556">Claude Code (MCP servers, custom skills), Cursor</p></div>
+</div>
+</div>
+
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<a class="btn btn-primary" href="Contact.dc.html">Contact me</a>
+<a class="btn btn-secondary" href="https://github.com/samchon-nani">GitHub</a>
+<a class="btn btn-secondary" href="https://www.linkedin.com/in/anthony-ware91">LinkedIn</a>
+<span style="margin-left: auto; font-size: 14px; font-weight: 600; color: #4a5263">Open to remote, hybrid, on-site and relocation · Carl Junction, MO</span>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

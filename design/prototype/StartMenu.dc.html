@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Start menu open</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./proto.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2f5fb3}a:hover{color:#16324f}
+</style>
+</helmet>
+<div class="awd" style="width: 1440px; height: 900px; position: relative; overflow: hidden; font-family: Manrope, system-ui, sans-serif">
+<dc-import name="Desktop" windows="About Me" active="" start-href="Home.dc.html" hint-size="1440px,900px"></dc-import>
+
+<div class="start" role="menu" aria-label="Start menu" style="position: absolute; left: 560px; bottom: 88px">
+<p class="start-label">Projects</p>
+<div class="start-scroll">
+<a class="start-row" role="menuitem" href="SpaceTrader.dc.html" style="text-decoration: none"><span class="mini" style="background: #1b1d22"></span><span class="name">Space Trader Terminal</span></a>
+<a class="start-row" role="menuitem" href="CardLog.dc.html" style="text-decoration: none"><span class="mini" style="background: #2f6fe0"></span><span class="name">Card Log</span></a>
+<a class="start-row" role="menuitem" href="Northwind.dc.html" style="text-decoration: none"><span class="mini" style="background: #e0553a"></span><span class="name">Northwind API</span></a>
+<a class="start-row" role="menuitem" href="Fallback.dc.html" title="Future project with a long descriptive name" style="text-decoration: none"><span class="mini" style="background: rgba(18,24,38,0.12)"></span><span class="name">Future project with a long descriptive name</span></a>
+<a class="start-row" role="menuitem" href="Fallback.dc.html" style="text-decoration: none"><span class="mini" style="background: rgba(18,24,38,0.12)"></span><span class="name">Future project 5</span></a>
+<a class="start-row" role="menuitem" href="Fallback.dc.html" style="text-decoration: none"><span class="mini" style="background: rgba(18,24,38,0.12)"></span><span class="name">Future project 6</span></a>
+</div>
+<div style="height: 1px; background: rgba(18,24,38,0.08); margin: 8px 10px"></div>
+<a class="start-row" role="menuitem" href="Home.dc.html" style="text-decoration: none"><span class="mini" style="background: rgba(18,24,38,0.12)"></span>About Me</a>
+<a class="start-row" role="menuitem" href="HowIBuilt.dc.html" style="text-decoration: none"><span class="mini" style="background: rgba(18,24,38,0.12)"></span>How I Built This</a>
+<a class="start-row" role="menuitem" href="Contact.dc.html" style="text-decoration: none"><span class="mini" style="background: rgba(18,24,38,0.12)"></span>Contact</a>
+</div>
+
+<p style="position: absolute; right: 40px; bottom: 100px; width: 300px; margin: 0; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,0.85); font-size: 14px; line-height: 1.5; color: #3d4556">Prototype note: rows 4–6 stand in for future projects. They show long names and the scrolling list.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

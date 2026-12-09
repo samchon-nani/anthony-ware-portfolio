@@ -1,0 +1,313 @@
+/* Project window styles. Ported from design/prototype/proto.css. Tokens only (no raw colours). */
+
+/* Shared buttons and chips */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: var(--radius-md);
+  font: 700 15px var(--font-manrope), var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-primary {
+  background: var(--navy);
+  color: var(--on-dark);
+}
+.btn-primary:hover {
+  background: var(--ink);
+}
+.btn-secondary {
+  background: var(--hover-fill);
+  color: var(--navy);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--press-fill);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--chip-bg);
+  color: var(--chip-ink);
+  font: 600 13px var(--font-manrope), var(--font-sans);
+}
+
+/* Layout: the site (or walkthrough) on the left, info on the right. */
+.pw {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+}
+.pw-main {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  overflow: auto;
+  background: var(--tile-terminal);
+}
+.pw-main.is-scaled {
+  overflow: hidden;
+}
+.pw-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+/* While a window is dragged or resized, frames must not swallow the pointer. */
+.is-window-dragging iframe {
+  pointer-events: none;
+}
+
+.pw-aside {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  width: 260px;
+  min-height: 0;
+  background: var(--glass-strong);
+  border-left: 1px solid var(--line);
+}
+.pw-toggle {
+  flex: none;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 0;
+  background: none;
+  color: var(--navy);
+  font: 700 14px var(--font-manrope), var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.pw-toggle::after {
+  content: "\25B8";
+  margin-left: var(--space-2);
+}
+.is-info-open .pw-toggle::after {
+  content: "\25BE";
+}
+.pw-toggle:hover {
+  background: var(--hover-fill);
+}
+/* Collapsed: a 44px strip with the button running its full height. */
+.pw:not(.is-info-open) .pw-aside {
+  width: 44px;
+}
+.pw:not(.is-info-open) .pw-toggle {
+  flex: 1;
+  padding: var(--space-3) 0;
+  writing-mode: vertical-rl;
+  text-align: center;
+}
+.pw:not(.is-info-open) .pw-toggle::after {
+  content: none;
+}
+.pw-panel-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.pw-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  padding-top: var(--space-2);
+  font: 500 14px/1.5 var(--font-manrope), var(--font-sans);
+  color: var(--ink-muted);
+}
+.pw-panel h3 {
+  margin: 0;
+  font: 800 18px/1.2 var(--font-manrope), var(--font-sans);
+  color: var(--ink);
+}
+.pw-label {
+  margin: 0 0 2px;
+  font: 600 13px var(--font-manrope), var(--font-sans);
+  color: var(--ink-subtle);
+}
+.pw-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+}
+.pw-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: 700 14px var(--font-manrope), var(--font-sans);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.pw-link:hover {
+  color: var(--navy);
+}
+
+/* Fallback */
+.fb {
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  padding: var(--space-10);
+  background: var(--glass-strong);
+}
+.fb-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  max-width: 460px;
+}
+.fb-tile {
+  box-shadow: none;
+  border: 1px solid var(--line);
+}
+.fb-title {
+  margin: 0;
+  font: 800 28px/1.15 var(--font-manrope), var(--font-sans);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.fb-text {
+  margin: 0;
+  font: 500 16px/1.6 var(--font-manrope), var(--font-sans);
+  color: var(--ink-muted);
+}
+
+/* Walkthrough */
+.wt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 100%;
+  padding: var(--space-6) var(--space-8);
+  background: var(--glass-strong);
+  font-family: var(--font-manrope), var(--font-sans);
+}
+.wt-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  font: 600 14px var(--font-manrope), var(--font-sans);
+  color: var(--ink-subtle);
+}
+.wt-pill {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--chip-bg);
+  color: var(--chip-ink);
+  font-weight: 700;
+  font-size: 13px;
+}
+.wt-strip {
+  position: relative;
+  display: flex;
+  gap: var(--space-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 6px;
+}
+.wt-fig {
+  flex: 0 0 min(440px, 100%);
+  margin: 0;
+  scroll-snap-align: start;
+}
+.wt-fig figcaption {
+  margin-top: var(--space-2);
+  font: 600 14px/1.4 var(--font-manrope), var(--font-sans);
+  color: var(--ink-muted);
+}
+.wt-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+}
+.wt-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.wt-arrow {
+  width: 44px;
+  padding: 0;
+}
+.wt-count {
+  font: 600 13px var(--font-manrope), var(--font-sans);
+  color: var(--ink-subtle);
+}
+.wt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: auto;
+}
+
+/* Phones: the site fills the window and the info panel is a bottom sheet. */
+.pw.is-mobile {
+  position: relative;
+  display: block;
+}
+.pw.is-mobile .pw-main {
+  position: absolute;
+  inset: 0 0 44px 0;
+}
+.pw.is-mobile .pw-aside {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  max-height: 70%;
+  border-left: 0;
+  border-top: 1px solid var(--line);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  box-shadow: var(--shadow-dock);
+}
+.pw.is-mobile:not(.is-info-open) .pw-aside {
+  width: auto;
+}
+.pw.is-mobile:not(.is-info-open) .pw-toggle {
+  flex: none;
+  writing-mode: horizontal-tb;
+  padding: 0 var(--space-4);
+  text-align: center;
+}
+.pw.is-mobile .pw-toggle {
+  text-align: center;
+}
+.pw.is-mobile .pw-toggle::after {
+  content: "\25B4";
+}
+.pw.is-mobile.is-info-open .pw-toggle::after {
+  content: "\25BE";
+}
+.pw.is-mobile .wt {
+  padding: var(--space-4);
+}

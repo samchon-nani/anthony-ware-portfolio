@@ -1,0 +1,132 @@
+/* Anthony Ware Desktop: tokens as CSS variables, then the shared component styles */
+:root{
+--sky-top:#f7c873;
+--sky-mid:#f29a6b;
+--sky-bottom:#4d7fc9;
+--glass:rgba(255,255,255,0.80);
+--glass-strong:rgba(255,255,255,0.92);
+--glass-dock:rgba(255,255,255,0.72);
+--glass-tile:rgba(255,255,255,0.85);
+--edge:rgba(255,255,255,0.70);
+--line:rgba(18,24,38,0.08);
+--hover-fill:rgba(18,24,38,0.06);
+--press-fill:rgba(18,24,38,0.12);
+--ink:#121826;
+--ink-muted:#3d4556;
+--ink-subtle:#4a5263;
+--on-dark:#ffffff;
+--navy:#16324f;
+--accent:#2f5fb3;
+--chip-bg:rgba(47,95,179,0.10);
+--chip-ink:#1d4485;
+--select-fill:rgba(47,95,179,0.22);
+--light-close:#e0553a;
+--light-min:#f2b134;
+--light-max:#4caf6e;
+--tile-terminal:#1b1d22;
+--tile-terminal-ink:#ffb547;
+--tile-board:#2f6fe0;
+--scrim:rgba(18,24,38,0.35);
+--space-1:4px;
+--space-2:8px;
+--space-3:12px;
+--space-4:16px;
+--space-6:24px;
+--space-8:32px;
+--space-10:40px;
+--radius-sm:8px;
+--radius-md:12px;
+--radius-lg:16px;
+--radius-dock:18px;
+--radius-xl:20px;
+--radius-avatar:28px;
+--radius-pill:999px;
+--shadow-icon:0 6px 16px rgba(18,24,38,0.18);
+--shadow-window:0 30px 60px rgba(18,24,38,0.28);
+--shadow-window-idle:0 12px 30px rgba(18,24,38,0.16);
+--shadow-dock:0 10px 30px rgba(18,24,38,0.22);
+--focus-ring:0 0 0 2px #ffffff, 0 0 0 4px #16324f;
+--blur-window:24px;
+--blur-dock:20px;
+--z-desktop:0;
+--z-window:10;
+--z-window-focused:20;
+--z-dock:30;
+--z-start-menu:40;
+--z-welcome:50;
+--font-sans:Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.display-name{font-family:var(--font-sans);font-size:44px;line-height:1.05;font-weight:800;letter-spacing:-0.03em}
+.window-heading{font-family:var(--font-sans);font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-0.02em}
+.role{font-family:var(--font-sans);font-size:19px;line-height:1.3;font-weight:600}
+.body{font-family:var(--font-sans);font-size:16px;line-height:1.6;font-weight:500}
+.body-sm{font-family:var(--font-sans);font-size:14px;line-height:1.5;font-weight:500}
+.label{font-family:var(--font-sans);font-size:13px;line-height:1.3;font-weight:600}
+.window-title{font-family:var(--font-sans);font-size:14px;line-height:1.3;font-weight:600}
+
+/* Anthony Ware Desktop: shared component styles. Tokens only. */
+.awd{font-family:var(--font-sans);color:var(--ink);box-sizing:border-box}
+.awd *,.awd *::before,.awd *::after{box-sizing:border-box}
+.awd :focus-visible{outline:none;box-shadow:var(--focus-ring)}
+
+/* Wallpaper */
+.wallpaper{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--sky-top) 0%,var(--sky-mid) 38%,var(--sky-bottom) 100%)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);height:44px;padding:0 22px;border:0;border-radius:var(--radius-md);font:700 15px var(--font-sans);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--navy);color:var(--on-dark)}
+.btn-primary:hover{background:#0f2540}
+.btn-secondary{background:var(--hover-fill);color:var(--navy)}
+.btn-secondary:hover{background:var(--press-fill)}
+
+/* Chips */
+.chip{display:inline-flex;align-items:center;padding:5px 12px;border-radius:var(--radius-pill);background:var(--chip-bg);color:var(--chip-ink);font:600 13px var(--font-sans)}
+
+/* Desktop icon */
+.d-icon{display:inline-flex;flex-direction:column;align-items:center;gap:6px;width:100px;padding:6px 4px;border:0;border-radius:var(--radius-md);background:none;color:var(--on-dark);font:600 13px/1.3 var(--font-sans);text-align:center;text-shadow:0 1px 2px rgba(0,0,0,0.45);cursor:pointer}
+.d-icon:hover .tile{transform:translateY(-2px)}
+.d-icon.is-selected{background:var(--select-fill)}
+.tile{width:56px;height:56px;display:grid;place-items:center;border-radius:var(--radius-lg);box-shadow:var(--shadow-icon);transition:transform .15s}
+.tile-neutral{background:var(--glass-tile)}
+.tile-terminal{background:var(--tile-terminal)}
+.tile-board{background:var(--tile-board)}
+.tile-api{background:var(--light-close)}
+
+/* Window */
+.win{width:720px;border-radius:var(--radius-xl);overflow:hidden;background:var(--glass);backdrop-filter:blur(var(--blur-window));-webkit-backdrop-filter:blur(var(--blur-window));border:1px solid var(--edge);box-shadow:var(--shadow-window)}
+.win.is-idle{box-shadow:var(--shadow-window-idle)}
+.win.is-idle .win-title{opacity:.75}
+.win-bar{display:flex;align-items:center;gap:var(--space-2);height:46px;padding:0 18px;border-bottom:1px solid var(--line)}
+.win-dot{width:28px;height:28px;margin:0 -7px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.win-dot::before{content:"";width:14px;height:14px;border-radius:50%}
+.dot-close::before{background:var(--light-close)}
+.dot-min::before{background:var(--light-min)}
+.dot-max::before{background:var(--light-max)}
+.win-title{flex:1;text-align:center;margin-right:56px;font:600 14px var(--font-sans);color:var(--ink-subtle)}
+.win-body{padding:var(--space-10)}
+
+/* Project window */
+.pw-body{display:grid;grid-template-columns:minmax(0,1fr) 260px;min-height:360px}
+.pw-site{position:relative;overflow:auto;background:var(--tile-terminal)}
+.pw-panel{background:var(--glass-strong);border-left:1px solid var(--line);padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-4);font:500 14px/1.5 var(--font-sans);color:var(--ink-muted)}
+.pw-panel h3{margin:0;font:800 18px/1.2 var(--font-sans);color:var(--ink)}
+.pw-label{margin:0 0 2px;font:600 13px var(--font-sans);color:var(--ink-subtle)}
+.pw-panel a{color:var(--accent);font-weight:700}
+
+/* Dock */
+.dock{display:inline-flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--radius-dock);background:var(--glass-dock);backdrop-filter:blur(var(--blur-dock));-webkit-backdrop-filter:blur(var(--blur-dock));box-shadow:var(--shadow-dock)}
+.dock-btn{height:40px;padding:0 16px;border:0;border-radius:var(--radius-md);background:var(--hover-fill);color:var(--ink);font:600 14px var(--font-sans);cursor:pointer}
+.dock-btn.is-active{background:var(--press-fill);box-shadow:inset 0 -3px 0 var(--accent)}
+.dock-start{background:var(--navy);color:var(--on-dark);font-weight:700}
+.dock-clock{padding:0 12px;font:600 14px var(--font-sans);color:var(--ink-muted)}
+
+/* Start menu */
+.start{width:340px;border-radius:var(--radius-lg);background:var(--glass-strong);backdrop-filter:blur(var(--blur-dock));-webkit-backdrop-filter:blur(var(--blur-dock));border:1px solid var(--edge);box-shadow:var(--shadow-dock);padding:var(--space-3)}
+.start-row{display:flex;align-items:center;gap:var(--space-3);width:100%;min-height:44px;padding:6px 10px;border:0;border-radius:var(--radius-md);background:none;color:var(--ink);font:600 14px var(--font-sans);text-align:left;cursor:pointer}
+.start-row:hover{background:var(--hover-fill)}
+.start-row .mini{width:28px;height:28px;flex:none;border-radius:8px;display:grid;place-items:center}
+.start-label{margin:var(--space-2) 10px 4px;font:600 13px var(--font-sans);color:var(--ink-subtle)}
+.start-scroll{max-height:220px;overflow:auto}
+.start-row .name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+@media (prefers-reduced-motion: reduce){.tile{transition:none}}

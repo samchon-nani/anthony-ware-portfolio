@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How I Built This window</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./proto.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2f5fb3}a:hover{color:#16324f}
+</style>
+</helmet>
+<div class="awd" style="width: 1440px; height: 900px; position: relative; overflow: hidden; font-family: Manrope, system-ui, sans-serif">
+<dc-import name="Desktop" windows="About Me|How I Built This" active="How I Built This" hint-size="1440px,900px"></dc-import>
+
+<section class="win" aria-label="How I Built This" style="position: absolute; left: 170px; top: 40px; width: 1110px">
+<div class="win-bar"><a class="win-dot dot-close" aria-label="Close" href="Home.dc.html"></a><button class="win-dot dot-min" aria-label="Minimize"></button><button class="win-dot dot-max" aria-label="Maximize"></button><span class="win-title">How I Built This</span></div>
+<div style="display: grid; grid-template-columns: 240px minmax(0, 1fr); height: 690px">
+
+<nav aria-label="Sections" style="padding: 24px 16px; border-right: 1px solid rgba(18,24,38,0.08); background: rgba(255,255,255,0.6); display: flex; flex-direction: column; gap: 4px">
+<a href="#idea" class="start-row" style="text-decoration: none; background: rgba(18,24,38,0.12)">1 · Idea</a>
+<a href="#design" class="start-row" style="text-decoration: none">2 · Design</a>
+<a href="#build" class="start-row" style="text-decoration: none">3 · Build</a>
+<a href="#launch" class="start-row" style="text-decoration: none">4 · Launch</a>
+<div style="height: 1px; background: rgba(18,24,38,0.08); margin: 10px 10px"></div>
+<a href="#brief" class="start-row" style="text-decoration: none">Design brief</a>
+<a href="#decisions" class="start-row" style="text-decoration: none">All decisions</a>
+</nav>
+
+<div style="padding: 32px 40px; overflow: auto; display: flex; flex-direction: column; gap: 22px">
+<div>
+<h2 style="margin: 0; font-size: 28px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; color: #121826">From idea to live site, with AI as a partner</h2>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #3d4556; max-width: 640px">I ran this site like a client project: question-and-answer brainstorming, a written brief, a design system, a clickable prototype, then the build. Every question, answer and decision is recorded here.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<div style="padding: 14px 16px; border-radius: 14px; background: #ffffff; border: 1px solid rgba(18,24,38,0.08)"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #4a5263">1 · Idea</p><p style="margin: 4px 0 0; font-size: 15px; font-weight: 800; color: #1f7a45">Done</p><p style="margin: 2px 0 0; font-size: 13px; color: #3d4556">9 questions, brief approved</p></div>
+<div style="padding: 14px 16px; border-radius: 14px; background: #ffffff; border: 2px solid #2f5fb3"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #4a5263">2 · Design</p><p style="margin: 4px 0 0; font-size: 15px; font-weight: 800; color: #2f5fb3">In progress</p><p style="margin: 2px 0 0; font-size: 13px; color: #3d4556">Style, design system, prototype</p></div>
+<div style="padding: 14px 16px; border-radius: 14px; background: #ffffff; border: 1px solid rgba(18,24,38,0.08)"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #4a5263">3 · Build</p><p style="margin: 4px 0 0; font-size: 15px; font-weight: 800; color: #4a5263">Next</p><p style="margin: 2px 0 0; font-size: 13px; color: #3d4556">Next.js on Vercel</p></div>
+<div style="padding: 14px 16px; border-radius: 14px; background: #ffffff; border: 1px solid rgba(18,24,38,0.08)"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #4a5263">4 · Launch</p><p style="margin: 4px 0 0; font-size: 15px; font-weight: 800; color: #4a5263">Later</p><p style="margin: 2px 0 0; font-size: 13px; color: #3d4556">Live on my domain</p></div>
+</div>
+
+<div id="idea" style="display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 19px; font-weight: 800; color: #121826">1 · Idea: the questions that shaped it</h3>
+<div style="padding: 16px 18px; border-radius: 14px; background: #ffffff; border: 1px solid rgba(18,24,38,0.08)">
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: #2f5fb3">Q1 · Who do you most want to land on this site?</p>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: #3d4556">Recruiters. I want a site that's always up to date and looks good.</p>
+<p style="margin: 8px 0 0; font-size: 13px; font-weight: 600; color: #4a5263">Decision: the audience is recruiters, and adding a project must take minutes.</p>
+</div>
+<div style="padding: 16px 18px; border-radius: 14px; background: #ffffff; border: 1px solid rgba(18,24,38,0.08)">
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: #2f5fb3">Q4 · How should recruiters try Card Log, which is invite-only?</p>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: #3d4556">Add a guest demo.</p>
+<p style="margin: 8px 0 0; font-size: 13px; font-weight: 600; color: #4a5263">Decision: a no-login demo board that resets itself. Until then, a walkthrough.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

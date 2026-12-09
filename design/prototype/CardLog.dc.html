@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Card Log walkthrough window</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./proto.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2f5fb3}a:hover{color:#16324f}
+</style>
+</helmet>
+<div class="awd" style="width: 1440px; height: 900px; position: relative; overflow: hidden; font-family: Manrope, system-ui, sans-serif">
+<dc-import name="Desktop" windows="About Me|Card Log" active="Card Log" hint-size="1440px,900px"></dc-import>
+
+<section class="win" aria-label="Card Log" style="position: absolute; left: 170px; top: 40px; width: 1110px">
+<div class="win-bar"><a class="win-dot dot-close" aria-label="Close" href="Home.dc.html"></a><button class="win-dot dot-min" aria-label="Minimize"></button><button class="win-dot dot-max" aria-label="Maximize"></button><span class="win-title">Card Log</span></div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 300px; height: 690px">
+
+<div style="padding: 28px 32px; display: flex; flex-direction: column; gap: 18px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="padding: 5px 12px; border-radius: 999px; background: #fdecc8; color: #6b4a00; font-size: 13px; font-weight: 700">Walkthrough</span>
+<span style="font-size: 14px; font-weight: 600; color: #4a5263">Guest demo coming soon. Until then, here's a tour.</span>
+</div>
+<div style="display: flex; gap: 16px; overflow-x: auto; padding-bottom: 6px">
+<figure style="margin: 0; flex: none; width: 440px">
+<div style="height: 275px; border-radius: 10px; background: #2f6fe0; padding: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<div style="background: rgba(255,255,255,0.9); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 700; color: #121826">To do</span><span style="height: 34px; border-radius: 6px; background: #e9eef8"></span><span style="height: 34px; border-radius: 6px; background: #e9eef8"></span></div>
+<div style="background: rgba(255,255,255,0.9); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 700; color: #121826">Doing</span><span style="height: 34px; border-radius: 6px; background: #fdecc8"></span></div>
+<div style="background: rgba(255,255,255,0.9); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 700; color: #121826">Done</span><span style="height: 34px; border-radius: 6px; background: #dcf1e3"></span><span style="height: 34px; border-radius: 6px; background: #dcf1e3"></span></div>
+</div>
+<figcaption style="margin-top: 8px; font-size: 14px; font-weight: 600; color: #3d4556">1 · Drag cards between columns by mouse, touch or keyboard</figcaption>
+</figure>
+<figure style="margin: 0; flex: none; width: 440px">
+<div style="height: 275px; border-radius: 10px; background: #e9eef8; border: 1px solid rgba(18,24,38,0.08); display: grid; place-items: center; font-size: 14px; font-weight: 600; color: #4a5263">Screenshot: card details, notes and activity log</div>
+<figcaption style="margin-top: 8px; font-size: 14px; font-weight: 600; color: #3d4556">2 · Card details, notes and an activity log</figcaption>
+</figure>
+<figure style="margin: 0; flex: none; width: 440px">
+<div style="height: 275px; border-radius: 10px; background: #e9eef8; border: 1px solid rgba(18,24,38,0.08); display: grid; place-items: center; font-size: 14px; font-weight: 600; color: #4a5263">Screenshot: roles and access requests</div>
+<figcaption style="margin-top: 8px; font-size: 14px; font-weight: 600; color: #3d4556">3 · User and admin roles, access requests</figcaption>
+</figure>
+</div>
+<div style="display: flex; gap: 8px; align-items: center">
+<button class="btn btn-secondary" aria-label="Previous screenshot" style="width: 44px; padding: 0">&#8592;</button>
+<button class="btn btn-secondary" aria-label="Next screenshot" style="width: 44px; padding: 0">&#8594;</button>
+<span style="font-size: 13px; font-weight: 600; color: #4a5263">1 of 3 · real screenshots are added in the build</span>
+</div>
+<div style="display: flex; gap: 12px; margin-top: auto">
+<a class="btn btn-primary" href="Contact.dc.html">Request access</a>
+<a class="btn btn-secondary" href="https://github.com/samchon-nani/shortcut-duplicate-test">GitHub</a>
+</div>
+</div>
+
+<aside class="pw-panel" style="overflow: auto">
+<h3>Card Log</h3>
+<div><p class="pw-label">What it is</p>A kanban board for tracking work, inspired by tools like Shortcut. I use it myself.</div>
+<div><p class="pw-label">Why I built it</p>To show I can do a full stack build on my own, from the UI to the database.</div>
+<div><p class="pw-label">What it shows</p>Drag and drop by mouse, touch or keyboard, invite-only accounts with user and admin roles, access requests, and light and dark themes, on a Supabase database.</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Tailwind CSS</span><span class="chip">Supabase</span></div>
+<div style="display: flex; gap: 16px; flex-wrap: wrap"><a href="https://github.com/samchon-nani/shortcut-duplicate-test">GitHub</a><a href="Contact.dc.html">Request access</a></div>
+</aside>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Space Trader project window</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./proto.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2f5fb3}a:hover{color:#16324f}
+</style>
+</helmet>
+<div class="awd" style="width: 1440px; height: 900px; position: relative; overflow: hidden; font-family: Manrope, system-ui, sans-serif">
+<dc-import name="Desktop" windows="About Me|Space Trader" active="Space Trader" hint-size="1440px,900px"></dc-import>
+
+<section class="win" aria-label="Space Trader Terminal" style="position: absolute; left: 170px; top: 40px; width: 1110px">
+<div class="win-bar"><a class="win-dot dot-close" aria-label="Close" href="Home.dc.html"></a><button class="win-dot dot-min" aria-label="Minimize"></button><button class="win-dot dot-max" aria-label="Maximize"></button><span class="win-title">Space Trader Terminal</span></div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 300px; height: 690px">
+
+<div style="position: relative; overflow: hidden; background: #1b1d22; padding: 32px 36px; font: 500 14px/1.75 ui-monospace, Menlo, monospace; color: #e8c99a">
+<div style="color: #ffb547; font-weight: 700">HALCYON-OS 4.2.1 :: DEEP-RANGE MERCANTILE TERMINAL</div>
+<div>power-on self test ............ ok</div>
+<div>relay handshake ............... ok</div>
+<div>server status: SpaceTraders is online and available to play</div>
+<div style="color: #ffb547">VESTA: Good to have you aboard, Captain. Pick how you want to play.</div>
+<div style="margin-top: 18px; padding: 18px 20px; border: 1px solid #ffb547">
+<div style="color: #ffb547; font-weight: 700">HOW TO PLAY</div>
+<div>1. New here? Choose LAUNCH SIMULATOR. No login needed.</div>
+<div>2. To play live, use CREATE AGENT or USE TOKEN.</div>
+<div>3. Open CONTRACTS and accept one to see which goods to deliver.</div>
+<div style="margin-top: 14px; display: inline-block; padding: 8px 16px; background: #ffb547; color: #1b1d22; font-weight: 700">&#9654; LAUNCH SIMULATOR</div>
+</div>
+<p style="position: absolute; left: 36px; right: 36px; bottom: 20px; margin: 0; padding: 10px 14px; border-radius: 10px; background: rgba(255,255,255,0.92); font: 600 13px/1.45 Manrope, sans-serif; color: #3d4556">Prototype stand-in for the live site. In the build this is the real site, running inside the window. Test item: Launch Simulator must be visible here without scrolling.</p>
+</div>
+
+<aside class="pw-panel" style="overflow: auto">
+<h3>Space Trader Terminal</h3>
+<div><p class="pw-label">What it is</p>A retro terminal client for the public SpaceTraders game API.</div>
+<div><p class="pw-label">Why I built it</p>I wanted to build on someone else's API with no limits on the front end. A console-style game let me try a text-based game and a market view that tracks price differences like a stock site.</div>
+<div><p class="pw-label">What it shows</p>A rich, themeable front end on a third-party API, with server routes that keep player tokens out of reach of page scripts.</div>
+<div><p class="pw-label">Try it</p>Choose Launch Simulator. No login needed.</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Tailwind CSS</span></div>
+<div style="display: flex; gap: 16px; flex-wrap: wrap"><a href="https://space-trader-eight.vercel.app/terminal">Open in new tab</a><a href="https://github.com/samchon-nani/space-trader">GitHub</a></div>
+</aside>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
