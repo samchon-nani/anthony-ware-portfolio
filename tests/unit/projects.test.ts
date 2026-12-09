@@ -8,11 +8,17 @@ describe('projects', () => {
     expect(new Set(projects.map((p) => p.slug)).size).toBe(3);
   });
 
-  it('uses walkthrough for Card Log and live for the others', () => {
+  it('opens all three projects live', () => {
     const mode = (slug: string) => projects.find((p) => p.slug === slug)?.mode;
-    expect(mode('card-log')).toBe('walkthrough');
+    expect(mode('card-log')).toBe('live');
     expect(mode('space-trader')).toBe('live');
     expect(mode('northwind')).toBe('live');
+  });
+
+  it('points Card Log at its guest demo', () => {
+    const card = projects.find((p) => p.slug === 'card-log');
+    expect(card?.url).toBe('https://shortcut-duplicate-test.vercel.app/demo');
+    expect(card?.screenshots).toBeUndefined();
   });
 
   it('points Space Trader at its terminal page', () => {

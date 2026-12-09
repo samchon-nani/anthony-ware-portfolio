@@ -4,6 +4,7 @@ import { projects } from "../../src/content/projects";
 
 const space = projects.find((p) => p.slug === "space-trader")!;
 const northwind = projects.find((p) => p.slug === "northwind")!;
+const cardLog = projects.find((p) => p.slug === "card-log")!;
 
 async function openFromDesktop(page: Page, label: string) {
   await page.getByRole("navigation", { name: "Desktop" }).getByRole("button", { name: label }).dblclick();
@@ -73,16 +74,33 @@ test.describe("project windows", () => {
     await expect(win.getByText("This project opens best in its own tab")).toHaveCount(0);
   });
 
-  test("Card Log shows the walkthrough and Request access opens Contact", async ({ page }) => {
+  test("Card Log opens its demo in a frame; the info panel's Request access opens Contact", async ({ page }) => {
     await openFromDesktop(page, "Card Log");
-    const win = page.getByRole("dialog", { name: "Card Log" });
-    const walk = win.getByRole("region", { name: "Walkthrough" });
-    await expect(walk).toBeVisible();
-    await expect(walk.getByText("Guest demo coming soon.")).toBeVisible();
-    await expect(walk.locator("figure")).not.toHaveCount(0);
-    await expect(win.locator("iframe")).toHaveCount(0);
-    await walk.getByRole("button", { name: "Request access" }).click();
+    const win = page.getByRole("dialog", { name: cardLog.name });
+    await expect(win.locator("iframe")).toHaveAttribute("src", "https://shortcut-duplicate-test.vercel.app/demo");
+    await expect(win.locator("iframe")).toHaveAttribute("title", "Card Log");
+    const info = win.getByRole("button", { name: "Info" });
+    if ((await info.getAttribute("aria-expanded")) === "false") await info.click();
+    const panel = win.getByRole("complementary", { name: "Project info" });
+    await expect(panel).toContainText("Try the guest demo: no login needed, just start dragging cards.");
+    await panel.getByRole("button", { name: "Request access" }).click();
     await expect(page.getByRole("dialog", { name: "Contact" })).toBeVisible();
+  });
+
+  test("@live Card Log demo renders inside its frame without the fallback", async ({ page }) => {
+    const base = process.env.BASE_URL ?? "";
+    test.skip(
+      !base.startsWith("https://anthony-ware-portfolio.vercel.app"),
+      "Card Log demo only allows framing from the production site",
+    );
+    await openFromDesktop(page, "Card Log");
+    const win = page.getByRole("dialog", { name: cardLog.name });
+    const body = win.frameLocator("iframe").locator("body");
+    await expect(body).toBeVisible({ timeout: 30_000 });
+    await expect(body).not.toHaveText("", { timeout: 30_000 });
+    await page.waitForTimeout(9000);
+    await expect(win.locator("iframe")).toBeVisible();
+    await expect(win.getByText("This project opens best in its own tab")).toHaveCount(0);
   });
 
   test("info panel collapses to a 44px strip, and is collapsed by default below 1366px", async ({ page }) => {

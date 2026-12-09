@@ -214,32 +214,3 @@ test.describe("focus handling", () => {
     await expect(start).not.toHaveAttribute("aria-controls", /.*/);
   });
 });
-
-test("Walkthrough: a nav button that disables itself hands focus to the other one", async ({ page }, info) => {
-  // On the phone each screenshot is as wide as the strip, so the arrows really scroll (on a wide desktop window all three fit).
-  test.skip(info.project.name !== "phone", "needs a strip that scrolls");
-  await page.goto("/");
-  await openByKeyboard(page, "Card Log");
-  const win = page.getByRole("dialog", { name: "Card Log" });
-  const next = win.getByRole("button", { name: "Next screenshot" });
-  const prev = win.getByRole("button", { name: "Previous screenshot" });
-  await expect(prev).toBeDisabled();
-  const count = win.locator(".wt-count");
-  const total = Number(/of (\d+)/.exec((await count.textContent()) ?? "")?.[1]);
-  expect(total).toBeGreaterThan(1);
-  // Walk to the last screenshot; Next disables itself on the last press.
-  await next.focus();
-  for (let k = 2; k <= total; k++) {
-    await page.keyboard.press("Enter");
-    await expect(count).toHaveText(`${k} of ${total}`);
-  }
-  await expect(next).toBeDisabled();
-  await expect(prev).toBeFocused();
-  // And back to the first: Previous disables itself and hands focus to Next.
-  for (let k = total - 1; k >= 1; k--) {
-    await page.keyboard.press("Enter");
-    await expect(count).toHaveText(`${k} of ${total}`);
-  }
-  await expect(prev).toBeDisabled();
-  await expect(next).toBeFocused();
-});

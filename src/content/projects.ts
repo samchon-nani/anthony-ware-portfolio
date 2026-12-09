@@ -29,25 +29,19 @@ export const projects: Project[] = [
     name: 'Card Log',
     shortName: 'Card Log',
     featured: true,
-    mode: 'walkthrough',
-    url: 'https://shortcut-duplicate-test.vercel.app/',
+    mode: 'live',
+    url: 'https://shortcut-duplicate-test.vercel.app/demo',
     tile: 'board',
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase'],
     what: 'A kanban board for tracking work, inspired by tools like Shortcut. I use it myself.',
     why: 'To show I can do a full stack build on my own, from the UI to the database.',
     shows:
       'Drag and drop by mouse, touch or keyboard, invite-only accounts with user and admin roles, access requests, and light and dark themes, on a Supabase database.',
-    tryIt: 'Walkthrough for now. Guest demo coming soon.',
+    tryIt: 'Try the guest demo: no login needed, just start dragging cards.',
     links: [
       { label: 'GitHub', href: 'https://github.com/samchon-nani/shortcut-duplicate-test' },
       // Internal: the app routes this to the Contact window; mailto is the no-JS fallback.
       { label: 'Request access', href: 'mailto:ware.d.anthony@gmail.com' },
-    ],
-    // Placeholders until real screenshots are added at launch (Task 11).
-    screenshots: [
-      { src: '/screenshots/card-log-1.svg', caption: 'Placeholder, real screenshot coming soon: drag cards between columns' },
-      { src: '/screenshots/card-log-2.svg', caption: 'Placeholder, real screenshot coming soon: card details, notes and activity log' },
-      { src: '/screenshots/card-log-3.svg', caption: 'Placeholder, real screenshot coming soon: user and admin roles, access requests' },
     ],
   },
   {

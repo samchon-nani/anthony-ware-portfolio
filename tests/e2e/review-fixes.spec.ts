@@ -99,12 +99,14 @@ test.describe("closing a window opened from inside another window", () => {
     await expect(about.getByRole("button", { name: "Contact me" })).toBeFocused();
   });
 
-  test("desktop: Request access from the Card Log walkthrough returns focus to that button", async ({ page }, info) => {
+  test("desktop: Request access from the Card Log info panel returns focus to that button", async ({ page }, info) => {
     test.skip(isPhone(info), "desktop layout");
     await page.goto("/");
     await openIcon(page, "Card Log", false);
     const win = page.getByRole("dialog", { name: "Card Log" });
-    const request = win.getByRole("region", { name: "Walkthrough" }).getByRole("button", { name: "Request access" });
+    const infoBtn = win.getByRole("button", { name: "Info" });
+    if ((await infoBtn.getAttribute("aria-expanded")) === "false") await infoBtn.click();
+    const request = win.getByRole("complementary", { name: "Project info" }).getByRole("button", { name: "Request access" });
     await request.click();
     const contactWin = page.getByRole("dialog", { name: "Contact" });
     await contactWin.getByRole("button", { name: "Close" }).click();
@@ -144,39 +146,6 @@ test.describe("closing a window opened from inside another window", () => {
     await expect(project).toBeHidden();
     await expect(page.getByRole("dialog", { name: "About Me" })).toBeFocused();
     await expect(page.locator(".home-stack")).toHaveAttribute("inert", "");
-  });
-});
-
-test.describe("walkthrough navigation", () => {
-  test("phone: Next and Previous move through the screenshots and the count follows", async ({ page }, info) => {
-    test.skip(!isPhone(info), "phone layout");
-    await page.goto("/projects/card-log");
-    const win = page.getByRole("dialog", { name: "Card Log" });
-    await expect(win.getByText("1 of 3")).toBeVisible();
-    await win.getByRole("button", { name: "Next screenshot" }).tap();
-    await expect(win.getByText("2 of 3")).toBeVisible();
-    await win.getByRole("button", { name: "Next screenshot" }).tap();
-    await expect(win.getByText("3 of 3")).toBeVisible();
-    await expect(win.getByRole("button", { name: "Previous screenshot" })).toBeFocused();
-    await win.getByRole("button", { name: "Previous screenshot" }).tap();
-    await expect(win.getByText("2 of 3")).toBeVisible();
-  });
-
-  test("desktop: a maximized Card Log fits every screenshot, so there are no dead arrows", async ({ page }, info) => {
-    test.skip(isPhone(info), "desktop layout");
-    await page.goto("/");
-    await openIcon(page, "Card Log", false);
-    const win = page.getByRole("dialog", { name: "Card Log" });
-    await win.getByRole("button", { name: "Maximize" }).click();
-    await expect(win.getByRole("button", { name: "Maximize" })).toHaveAttribute("aria-pressed", "true");
-    const fits = await win.locator(".wt-strip").evaluate((el) => el.scrollWidth <= el.clientWidth + 1);
-    if (fits) {
-      await expect(win.getByRole("button", { name: "Next screenshot" })).toHaveCount(0);
-      await expect(win.getByText(/\d of \d/)).toHaveCount(0);
-    } else {
-      await win.getByRole("button", { name: "Next screenshot" }).click();
-      await expect(win.getByText("2 of 3")).toBeVisible();
-    }
   });
 });
 
