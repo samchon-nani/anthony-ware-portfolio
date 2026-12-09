@@ -3,14 +3,14 @@
 A running record of building this site from idea to design to working product, using AI as a design and build partner. Every question, answer and decision lands here, in order.
 
 **Started:** 6 Dec 2026
-**Current stage:** 3 of 4, Build
+**Current stage:** Launched (9 Dec 2026)
 
 | Stage | Where it happens | Status |
 |---|---|---|
 | 1. Idea | Q&A with Claude, recorded below | Done (brief approved 8 Dec 2026) |
 | 2. Design | Design System + clickable prototype canvas | Done (prototype approved 8 Dec 2026) |
-| 3. Build | Code, built from the approved prototype | Planning |
-| 4. Launch | Deployed on Vercel | Not started |
+| 3. Build | Code, built from the approved prototype | Done (9 Dec 2026) |
+| 4. Launch | Deployed on Vercel | Done (live 9 Dec 2026) |
 
 ---
 
@@ -190,3 +190,56 @@ Screenshots of the approved screens for the "How I Built This" window are captur
 ## Stage 3: Build
 
 Plan: `docs/plans/2026-12-08-build-plan.md`
+
+### How the build was run (8 to 9 Dec 2026)
+Claude wrote a build plan from the approved brief and prototype: 11 tasks, each with its own tests, plus a short list of the failure modes most likely to bite a real visitor (a window dragged off screen, a project opened twice, a bad link, a site that never loads, a keyboard-only visitor).
+
+#### Q12. How should the plan be carried out?
+> Subagent-driven.
+
+D17: For every task, one AI helper builds it test-first, and a separate AI reviewer checks the result against the plan before the next task starts. A final review of the whole build runs on the most capable model.
+
+### The tasks
+1. **Scaffold and design tokens.** Next.js 15, React 19, TypeScript and Tailwind 4. The Design System's tokens are turned into CSS variables by a script, so colors and type come from one source.
+2. **Content and window logic.** The three projects as data, plus a small, fully tested "window manager" that opens, focuses, minimizes and closes windows.
+3. **Desktop shell.** Wallpaper, icons, dock with a clock, and the Start menu.
+4. **Windows.** Drag by the title bar, maximize, and windows are kept on screen when they're dragged too far or the browser shrinks.
+5. **Project windows.** Each live site runs in its window next to an info panel. Card Log shows a screenshot walkthrough. If a site doesn't load in 8 seconds, the window offers "Open in new tab".
+6. **About Me, Contact and How I Built This.** The approved copy, a Copy button for the email, and this log, rendered from Markdown.
+7. **Welcome screen.** Shown once per visit, gone after 1.5 seconds, a key or a click.
+8. **Shareable links.** Every project has its own address that opens the desktop with that project ready, plus a preview card for LinkedIn or Slack.
+9. **Phones and small laptops.** On a phone the desktop becomes a home screen with my profile card and a 3-column grid, and windows open full screen.
+10. **Accessibility and speed.** Automated accessibility checks, a keyboard-only run through every window, and Google Lighthouse.
+
+### What the reviews caught
+Every task was reviewed before the next one began. Some catches worth noting:
+- **Tests that couldn't fail.** A "windows re-fit when the browser shrinks" test and the welcome-screen tests would have passed even if the feature was broken. Both were rewritten, and each was proven by breaking the feature on purpose and watching the test fail.
+- **An extra animation.** The design allows one motion (a window opening). A hover lift on the icons was removed.
+- **Readability.** Faded titles on inactive windows fell below the 4.5:1 contrast rule. Later, the white icon labels over the yellow wallpaper did too, so they now sit on a small navy backing.
+- **Live sites reloading.** Minimizing a project window reloaded the live site inside it, so a visitor would lose their place. Minimized windows now keep their site loaded.
+- **Missing share images.** Project links shared without a preview image. Each project now has one, and a test fetches it.
+- **The final review** looked across all ten tasks and found problems no single task could show: a shared link that loaded the page twice at common laptop widths, the offline case showing the browser's error page, and focus landing behind a full-screen window on phones. All were fixed and checked again.
+
+### Result
+- 47 unit tests and 123 browser tests, run at desktop and phone sizes.
+- Lighthouse: 100 for accessibility and 100 for performance.
+- No serious or critical issues in the automated accessibility checks.
+- One known item stays flagged: on a 1280×720 laptop, Space Trader is shown at about 75% size so its Launch Simulator button stays visible (D13).
+
+---
+
+## Stage 4: Launch
+
+### Publishing (9 Dec 2026)
+
+#### Q13. Should the GitHub repo be public or private?
+> Public, with a clean history.
+
+D18: The code is public on GitHub as one fresh starting commit. Personal details were trimmed from the planning files first, so nothing private is in the public history.
+
+#### Q14. What should the repo be called?
+> anthony-ware-portfolio
+
+The repo was connected to Vercel, which deploys every change automatically. The full browser test suite was then run against the live site, and all 123 tests passed.
+
+**Live site:** https://anthony-ware-portfolio.vercel.app

@@ -5,8 +5,8 @@
 
 - **1. Idea:** Q&A with Claude, recorded below. Done (brief approved 8 Dec 2026).
 - **2. Design:** a Design System and a clickable prototype canvas. Done (prototype approved 8 Dec 2026).
-- **3. Build:** code, built from the approved prototype. In progress.
-- **4. Launch:** deployed on Vercel. Not started.
+- **3. Build:** code, built from the approved prototype. Done (9 Dec 2026).
+- **4. Launch:** deployed on Vercel. Done (live 9 Dec 2026).
 
 ## Idea
 
@@ -154,11 +154,56 @@ Screenshots of the approved screens for this window are captured during the Buil
 
 ## Build
 
-In progress. The site is being built from the approved prototype: Next.js, React, TypeScript and Tailwind, with automated tests, and published as open source on GitHub. This section is filled in as the build stage finishes.
+### How the build was run (8 to 9 Dec 2026)
+Claude wrote a build plan from the approved brief and prototype: 11 tasks, each with its own tests, plus a short list of the failure modes most likely to bite a real visitor (a window dragged off screen, a project opened twice, a bad link, a site that never loads, a keyboard-only visitor).
+
+#### Q12. How should the plan be carried out?
+> Subagent-driven.
+
+D17: For every task, one AI helper builds it test-first, and a separate AI reviewer checks the result against the plan before the next task starts. A final review of the whole build runs on the most capable model.
+
+### The tasks
+1. **Scaffold and design tokens.** Next.js 15, React 19, TypeScript and Tailwind 4. The Design System's tokens are turned into CSS variables by a script, so colors and type come from one source.
+2. **Content and window logic.** The three projects as data, plus a small, fully tested "window manager" that opens, focuses, minimizes and closes windows.
+3. **Desktop shell.** Wallpaper, icons, dock with a clock, and the Start menu.
+4. **Windows.** Drag by the title bar, maximize, and windows are kept on screen when they're dragged too far or the browser shrinks.
+5. **Project windows.** Each live site runs in its window next to an info panel. Card Log shows a screenshot walkthrough. If a site doesn't load in 8 seconds, the window offers "Open in new tab".
+6. **About Me, Contact and How I Built This.** The approved copy, a Copy button for the email, and this log, rendered from Markdown.
+7. **Welcome screen.** Shown once per visit, gone after 1.5 seconds, a key or a click.
+8. **Shareable links.** Every project has its own address that opens the desktop with that project ready, plus a preview card for LinkedIn or Slack.
+9. **Phones and small laptops.** On a phone the desktop becomes a home screen with my profile card and a 3-column grid, and windows open full screen.
+10. **Accessibility and speed.** Automated accessibility checks, a keyboard-only run through every window, and Google Lighthouse.
+
+### What the reviews caught
+Every task was reviewed before the next one began. Some catches worth noting:
+- **Tests that couldn't fail.** A "windows re-fit when the browser shrinks" test and the welcome-screen tests would have passed even if the feature was broken. Both were rewritten, and each was proven by breaking the feature on purpose and watching the test fail.
+- **An extra animation.** The design allows one motion (a window opening). A hover lift on the icons was removed.
+- **Readability.** Faded titles on inactive windows fell below the 4.5:1 contrast rule. Later, the white icon labels over the yellow wallpaper did too, so they now sit on a small navy backing.
+- **Live sites reloading.** Minimizing a project window reloaded the live site inside it, so a visitor would lose their place. Minimized windows now keep their site loaded.
+- **Missing share images.** Project links shared without a preview image. Each project now has one, and a test fetches it.
+- **The final review** looked across all ten tasks and found problems no single task could show: a shared link that loaded the page twice at common laptop widths, the offline case showing the browser's error page, and focus landing behind a full-screen window on phones. All were fixed and checked again.
+
+### Result
+- 47 unit tests and 123 browser tests, run at desktop and phone sizes.
+- Lighthouse: 100 for accessibility and 100 for performance.
+- No serious or critical issues in the automated accessibility checks.
+- One known item stays flagged: on a 1280×720 laptop, Space Trader is shown at about 75% size so its Launch Simulator button stays visible (D13).
 
 ## Launch
 
-Not started. The plan is to deploy to Vercel, then add the finished process log and the design artifacts to this window.
+### Publishing (9 Dec 2026)
+
+#### Q13. Should the GitHub repo be public or private?
+> Public, with a clean history.
+
+D18: The code is public on GitHub as one fresh starting commit. Personal details were trimmed from the planning files first, so nothing private is in the public history.
+
+#### Q14. What should the repo be called?
+> anthony-ware-portfolio
+
+The repo was connected to Vercel, which deploys every change automatically. The full browser test suite was then run against the live site, and all 123 tests passed.
+
+**Live site:** https://anthony-ware-portfolio.vercel.app
 
 ## All decisions
 
@@ -178,3 +223,7 @@ Not started. The plan is to deploy to Vercel, then add the finished process log 
 - **D14.** The visual direction is Modern Glass: frosted windows on a warm sunrise wallpaper, a floating dock and Manrope type. *Made by:* me.
 - **D15.** The drafted copy is approved as written. *Made by:* me.
 - **D16.** The prototype is approved as built. *Made by:* me.
+- **D17.** Build with one AI helper per task and an independent AI review after every task, then a final whole-build review. *Made by:* me.
+- **D18.** Publish the code publicly on GitHub with a clean history, after trimming personal details. *Made by:* me.
+- **D19.** On phones, visitors land on a home screen with the profile card instead of inside About Me, as in the approved phone prototype. *Made by:* Claude, to confirm.
+- **D20.** Icon labels sit on a navy backing so they stay readable over the wallpaper. *Made by:* Claude, to confirm.
