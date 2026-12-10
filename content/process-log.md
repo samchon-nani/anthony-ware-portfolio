@@ -207,6 +207,14 @@ The repo was connected to Vercel, which deploys every change automatically. The 
 
 **Card Log guest demo (9 Dec 2026):** the no-login demo from D10 shipped, so Card Log now opens it live in its window instead of the screenshot walkthrough.
 
+### Icon refresh (10 Dec 2026)
+Claude drew four icon directions next to the current set: bold color, two-tone glass, mini scenes and retro pixel.
+
+#### Q15. Which icon direction?
+> A, bold color.
+
+D21: Every app gets its own tile color and a solid white picture. White stands out at 4.5:1 or better on every tile, and a test checks it.
+
 ## All decisions
 
 - **D1.** Run the project as idea, design, prototype, build. *Why:* it mirrors a real client process and becomes a portfolio piece. *Made by:* me.
@@ -229,3 +237,4 @@ The repo was connected to Vercel, which deploys every change automatically. The 
 - **D18.** Publish the code publicly on GitHub with a clean history, after trimming personal details. *Made by:* me.
 - **D19.** On phones, visitors land on a home screen with the profile card instead of inside About Me, as in the approved phone prototype. *Made by:* Claude, to confirm.
 - **D20.** Icon labels sit on a navy backing so they stay readable over the wallpaper. *Made by:* Claude, to confirm.
+- **D21.** Bold color icons: one tile color per app with a solid white picture. *Why:* each app is quick to spot, even at small sizes. *Made by:* me.

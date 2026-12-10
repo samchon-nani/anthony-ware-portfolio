@@ -22,7 +22,7 @@ function Row({ entry, onOpen }: { entry: Entry; onOpen: (id: WindowId) => void }
       onClick={() => onOpen(entry.id)}
     >
       <span className={`mini tile-${entry.tile}`}>
-        <Icon name={entry.icon} size={16} />
+        <Icon name={entry.icon} size={18} />
       </span>
       <span className="name">{entry.title}</span>
     </button>

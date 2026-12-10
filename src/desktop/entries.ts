@@ -3,7 +3,7 @@ import type { Project } from "@/content/types";
 import type { WindowId } from "./windowStore";
 import type { IconKey } from "./icons";
 
-export type TileKind = Project["tile"];
+export type TileKind = Project["tile"] | "about" | "how" | "contact";
 
 export interface Entry {
   id: WindowId;
@@ -16,13 +16,13 @@ export interface Entry {
 }
 
 export const SITE_ENTRIES: Record<"about" | "how" | "contact", Entry> = {
-  about: { id: "about", label: "About Me", title: "About Me", icon: "about", tile: "neutral" },
-  how: { id: "how", label: "How I Built This", title: "How I Built This", icon: "docs", tile: "neutral" },
-  contact: { id: "contact", label: "Contact", title: "Contact", icon: "contact", tile: "neutral" },
+  about: { id: "about", label: "About Me", title: "About Me", icon: "about", tile: "about" },
+  how: { id: "how", label: "How I Built This", title: "How I Built This", icon: "docs", tile: "how" },
+  contact: { id: "contact", label: "Contact", title: "Contact", icon: "contact", tile: "contact" },
 };
 
-const PROJECT_ICON: Record<TileKind, IconKey> = {
-  terminal: "terminal",
+const PROJECT_ICON: Record<Project["tile"], IconKey> = {
+  terminal: "rocket",
   board: "board",
   api: "api",
   neutral: "window",

@@ -181,6 +181,8 @@
   max-width: 460px;
 }
 .fb-tile {
+  background: var(--glass-tile);
+  color: var(--navy);
   box-shadow: none;
   border: 1px solid var(--line);
 }

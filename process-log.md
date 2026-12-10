@@ -245,3 +245,11 @@ The repo was connected to Vercel, which deploys every change automatically. The 
 **Live site:** https://anthony-ware-portfolio.vercel.app
 
 **Card Log guest demo (9 Dec 2026):** the no-login demo from D10 shipped, so Card Log now opens it live in its window instead of the screenshot walkthrough.
+
+### Icon refresh (10 Dec 2026)
+Claude drew four icon directions next to the current set: bold color, two-tone glass, mini scenes and retro pixel.
+
+#### Q15. Which icon direction?
+> A, bold color.
+
+D21: Every app gets its own tile color and a solid white picture. White stands out at 4.5:1 or better on every tile, and a test checks it.

@@ -108,21 +108,46 @@
   place-items: center;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-icon);
+}
+/* Each tile sets its colour once; the glyph's cut-outs reuse it. */
+[class*="tile-"] {
+  background: var(--tile-bg);
   color: var(--on-dark);
 }
-.tile-neutral {
-  background: var(--glass-tile);
-  color: var(--navy);
+.tile-about {
+  --tile-bg: var(--navy);
 }
 .tile-terminal {
-  background: var(--tile-terminal);
-  color: var(--tile-terminal-ink);
+  --tile-bg: var(--tile-terminal);
 }
 .tile-board {
-  background: var(--tile-board);
+  --tile-bg: var(--tile-board);
 }
 .tile-api {
-  background: var(--light-close);
+  --tile-bg: var(--tile-api);
+}
+.tile-how {
+  --tile-bg: var(--tile-how);
+}
+.tile-contact {
+  --tile-bg: var(--tile-contact);
+}
+.tile-neutral {
+  --tile-bg: var(--ink-subtle);
+}
+.i-main,
+.i-second {
+  fill: currentColor;
+}
+.i-second {
+  fill-opacity: 0.75;
+}
+.tile-terminal .i-second {
+  fill: var(--tile-terminal-ink);
+  fill-opacity: 1;
+}
+.i-cut {
+  fill: var(--tile-bg);
 }
 
 /* Window */
@@ -391,9 +416,6 @@
   display: grid;
   place-items: center;
   box-shadow: none;
-}
-.start-row .mini.tile-neutral {
-  background: var(--press-fill);
 }
 .start-row .name {
   flex: 1;

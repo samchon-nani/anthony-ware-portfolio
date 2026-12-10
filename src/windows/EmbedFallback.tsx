@@ -17,7 +17,7 @@ export function EmbedFallback({ project, reason = "blocked" }: { project: Projec
   return (
     <div className="fb">
       <div className="fb-inner">
-        <span className="tile tile-neutral fb-tile" aria-hidden="true">
+        <span className="tile fb-tile" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
             <path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" />
           </svg>
