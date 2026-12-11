@@ -52,7 +52,7 @@ export function ContactWindow() {
       </div>
       <p className="contact-status" role="status" aria-live="polite">
         {copy === "copied" && "Copied"}
-        {copy === "failed" && "Could not copy automatically. Copy it by hand: the address is selected, so press Ctrl or Cmd + C."}
+        {copy === "failed" && "Couldn't copy automatically. The address is selected, so press Ctrl + C (or Cmd + C on a Mac)."}
       </p>
       <div className="contact-links">
         {[contact.linkedin, contact.github].map((l) => (

@@ -11,10 +11,10 @@ export const projects: Project[] = [
     url: 'https://space-trader-eight.vercel.app/terminal',
     tile: 'terminal',
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
-    what: 'A retro terminal client for the public SpaceTraders game API.',
-    why: "I wanted to build on someone else's API with no limits on the front end. A console-style game with a futuristic look let me try a text-based game and a market view that tracks price differences like a stock site.",
+    what: 'A retro, text-style screen for playing SpaceTraders, an online space trading game that developers build their own screens for.',
+    why: 'SpaceTraders provides the game and leaves the design up to you. I wanted to create a futuristic, text-based look, with a market screen that lists live buy and sell prices.',
     shows:
-      'A rich, themeable front end on a third-party API, with server routes that keep player tokens out of reach of page scripts.',
+      "A detailed front end with switchable color themes, built on another company's API, with players' login tokens handled securely on the server.",
     tryIt: 'Choose Launch Simulator. No login needed.',
     // The site puts Launch Simulator about 780px down, so a shorter window scales the frame to fit.
     frameMinHeight: 800,
@@ -33,11 +33,11 @@ export const projects: Project[] = [
     url: 'https://shortcut-duplicate-test.vercel.app/demo',
     tile: 'board',
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase'],
-    what: 'A kanban board for tracking work, inspired by tools like Shortcut. I use it myself.',
-    why: 'To show I can do a full stack build on my own, from the UI to the database.',
+    what: "A board for tracking work, where you drag cards from column to column (a kanban board). It's inspired by project tools like Shortcut, and I use it myself.",
+    why: 'To show I can build a complete app on my own, from the screens to the database.',
     shows:
-      'Drag and drop by mouse, touch or keyboard, invite-only accounts with user and admin roles, access requests, and light and dark themes, on a Supabase database.',
-    tryIt: 'Try the guest demo: no login needed, just start dragging cards.',
+      'Drag and drop that works by mouse, touch or keyboard. Accounts are invite-only, with user and admin roles and a way to request access. It has light and dark themes and runs on a Supabase database.',
+    tryIt: 'Open the guest demo and start dragging cards. No login needed.',
     links: [
       { label: 'GitHub', href: 'https://github.com/samchon-nani/shortcut-duplicate-test' },
       // Internal: the app routes this to the Contact window; mailto is the no-JS fallback.
@@ -54,15 +54,15 @@ export const projects: Project[] = [
     url: 'https://northwind-api-frontend-iota.vercel.app/',
     tile: 'api',
     stack: ['Laravel 13', 'PHP', 'PostgreSQL', 'Next.js', 'TypeScript', 'Swagger', 'Docker'],
-    what: "A read-only product catalog API with interactive docs and a separate front end, built on Microsoft's sample Northwind database.",
-    why: 'To practice building and testing API calls correctly from a fresh start, and to go deeper with Laravel, using a ready-made database so I could focus on the API.',
+    what: "A product catalog API (a service other apps can pull data from), with interactive docs and its own website. It uses Northwind, Microsoft's sample store database.",
+    why: 'To build and test an API from scratch and go deeper with Laravel. Using a ready-made database let me focus on the API itself.',
     shows:
       'A versioned Laravel REST API with filtering, pagination, validation, rate limiting, PHPUnit tests and Swagger docs, deployed with Docker.',
-    headsUp: 'The free server sleeps, so the first load can take a few seconds.',
+    headsUp: 'The free server goes to sleep when no one is using it, so the first load can take a few seconds.',
     links: [
       { label: 'Live site', href: 'https://northwind-api-frontend-iota.vercel.app/' },
-      { label: 'API repo', href: 'https://github.com/samchon-nani/northwind-api' },
-      { label: 'Front-end repo', href: 'https://github.com/samchon-nani/northwind-api-frontend' },
+      { label: 'API code', href: 'https://github.com/samchon-nani/northwind-api' },
+      { label: 'Website code', href: 'https://github.com/samchon-nani/northwind-api-frontend' },
     ],
   },
 ];

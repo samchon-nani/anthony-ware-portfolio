@@ -20,8 +20,8 @@ The site went from idea to design to build with AI help, and the whole process i
 
 - **Process log:** [`content/process-log.md`](content/process-log.md) records every question, answer and decision.
 - **Design brief:** [`content/design-brief.md`](content/design-brief.md).
-- **Design System:** _link added at launch_
-- **Clickable prototype:** _link added at launch_
+- **Design System:** [`design/system/`](design/system/).
+- **Prototype screens:** [`design/prototype/`](design/prototype/).
 
 The design source files are in [`design/`](design/). The design tokens in `design/tokens.json` are turned into CSS variables by `npm run tokens`.
 

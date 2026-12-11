@@ -25,7 +25,7 @@ test.describe("about, contact and process windows", () => {
       await expect(skills.getByRole("term").filter({ hasText: g.group })).toHaveCount(1);
       await expect(skills).toContainText(g.items);
     }
-    await expect(win).toContainText("Open to remote, hybrid, on-site and relocation · Based in Carl Junction, MO");
+    await expect(win).toContainText("Open to remote, hybrid or on-site work, and willing to relocate · Based in Carl Junction, MO");
     await expect(win.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", contact.github.href);
     await expect(win.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", contact.linkedin.href);
     await win.getByRole("button", { name: "Contact me" }).click();
@@ -54,7 +54,7 @@ test.describe("about, contact and process windows", () => {
     await openFromDesktop(page, "Contact");
     const win = page.getByRole("dialog", { name: "Contact" });
     await win.getByRole("button", { name: "Copy" }).click();
-    await expect(win.getByRole("status")).toContainText("Copy it by hand");
+    await expect(win.getByRole("status")).toContainText("The address is selected");
     expect(await page.evaluate(() => window.getSelection()?.toString().trim())).toBe("ware.d.anthony@gmail.com");
   });
 
@@ -79,8 +79,8 @@ test.describe("about, contact and process windows", () => {
     await expect(nav.getByRole("button")).toHaveText(names);
     await expect(nav.getByRole("button", { name: "Idea", exact: true })).toHaveAttribute("aria-current", "true");
     await expect(win.getByRole("heading", { name: "Q1", exact: false }).first()).toBeVisible();
-    // The draft marker is an HTML comment: it must not show.
-    await expect(win).not.toContainText("awaiting Anthony");
+    // The note on the first line is an HTML comment: it must not show.
+    await expect(win).not.toContainText("Public copy of the process log");
 
     await nav.getByRole("button", { name: "Design", exact: true }).click();
     await expect(nav.getByRole("button", { name: "Design", exact: true })).toHaveAttribute("aria-current", "true");
@@ -99,9 +99,9 @@ test.describe("about, contact and process windows", () => {
     await page.keyboard.press("Enter");
     await expect(nav.getByRole("button", { name: "Build", exact: true })).toHaveAttribute("aria-current", "true");
 
-    const canvas = win.getByRole("link", { name: "Prototype canvas" });
+    const canvas = win.getByRole("link", { name: "Prototype screens" });
     const system = win.getByRole("link", { name: "Design System" });
-    await expect(canvas).toHaveAttribute("href", designLinks.canvas);
+    await expect(canvas).toHaveAttribute("href", designLinks.prototype);
     await expect(system).toHaveAttribute("href", designLinks.designSystem);
     for (const l of [canvas, system]) {
       await expect(l).toHaveAttribute("target", "_blank");

@@ -82,7 +82,7 @@ test.describe("project windows", () => {
     const info = win.getByRole("button", { name: "Info" });
     if ((await info.getAttribute("aria-expanded")) === "false") await info.click();
     const panel = win.getByRole("complementary", { name: "Project info" });
-    await expect(panel).toContainText("Try the guest demo: no login needed, just start dragging cards.");
+    await expect(panel).toContainText("Open the guest demo and start dragging cards. No login needed.");
     await panel.getByRole("button", { name: "Request access" }).click();
     await expect(page.getByRole("dialog", { name: "Contact" })).toBeVisible();
   });

@@ -1,4 +1,4 @@
-<!-- draft: awaiting Anthony's review -->
+<!-- Public copy of the process log, lightly edited for reading. -->
 # How I built my personal site: process log
 
 **Started:** 6 Dec 2026
@@ -30,7 +30,7 @@ What this tells us:
 - **Target role:** full stack web developer with AI build experience.
 - **Stack to show:** React, TypeScript, Laravel, and more.
 - **First impression:** a computer-style "log in" welcome that leads into the desktop with About Me already open.
-- **Claude's suggestion (to confirm):** keep the welcome short and skippable (about 1–2 seconds, or one click), so a recruiter reaches the About window right away.
+- **Claude's suggestion:** keep the welcome short and skippable (about 1–2 seconds, or one click), so a recruiter reaches the About window right away.
 - **Why AI experience matters here:** this process log is itself evidence of it, so it should be easy to find on the desktop.
 
 #### Q3. Tell me about your 3 projects: link, what it does, and what a recruiter should take away.
@@ -53,7 +53,7 @@ Decisions D1 to D10 came out of this stage. The full list is under All decisions
 
 The guest demo is built inside the Card Log project, so it's tracked as a separate task from this site.
 
-### Proposed desktop contents (Claude, to confirm)
+### Proposed desktop contents (approved in Q5)
 - **About Me:** open on load, plus an icon. Name, role, summary, key skills, contact buttons.
 - **Space Trader Terminal:** desktop icon. Live site plus info panel.
 - **Card Log:** desktop icon. Live site (guest demo) plus info panel.
@@ -87,9 +87,10 @@ D12: Build with Next.js + React + TypeScript + Tailwind on Vercel.
   > The terminal's home screen explains it: there's a Launch Simulator button. Keep it as it is for now, and flag it as a test item for the build.
 - D13: Space Trader stays as it is. Flagged as a test item: Launch Simulator must be visible inside the window without scrolling.
 
-### Open questions
+The design brief was approved on 8 Dec 2026.
+
+### Left for later
 - Whether the resume appears on the site.
-- The design brief was approved on 8 Dec 2026.
 
 ## Design
 
@@ -167,12 +168,13 @@ D17: For every task, one AI helper builds it test-first, and a separate AI revie
 2. **Content and window logic.** The three projects as data, plus a small, fully tested "window manager" that opens, focuses, minimizes and closes windows.
 3. **Desktop shell.** Wallpaper, icons, dock with a clock, and the Start menu.
 4. **Windows.** Drag by the title bar, maximize, and windows are kept on screen when they're dragged too far or the browser shrinks.
-5. **Project windows.** Each live site runs in its window next to an info panel. Card Log shows a screenshot walkthrough. If a site doesn't load in 8 seconds, the window offers "Open in new tab".
+5. **Project windows.** Each live site runs in its window next to an info panel. Card Log showed a screenshot walkthrough until its guest demo was ready. If a site doesn't load in 8 seconds, the window offers "Open in new tab".
 6. **About Me, Contact and How I Built This.** The approved copy, a Copy button for the email, and this log, rendered from Markdown.
 7. **Welcome screen.** Shown once per visit, gone after 1.5 seconds, a key or a click.
 8. **Shareable links.** Every project has its own address that opens the desktop with that project ready, plus a preview card for LinkedIn or Slack.
 9. **Phones and small laptops.** On a phone the desktop becomes a home screen with my profile card and a 3-column grid, and windows open full screen.
 10. **Accessibility and speed.** Automated accessibility checks, a keyboard-only run through every window, and Google Lighthouse.
+11. **Launch.** Publish the code, deploy the site and test it live. The Launch section has the details.
 
 ### What the reviews caught
 Every task was reviewed before the next one began. Some catches worth noting:
@@ -181,7 +183,7 @@ Every task was reviewed before the next one began. Some catches worth noting:
 - **Readability.** Faded titles on inactive windows fell below the 4.5:1 contrast rule. Later, the white icon labels over the yellow wallpaper did too, so they now sit on a small navy backing.
 - **Live sites reloading.** Minimizing a project window reloaded the live site inside it, so a visitor would lose their place. Minimized windows now keep their site loaded.
 - **Missing share images.** Project links shared without a preview image. Each project now has one, and a test fetches it.
-- **The final review** looked across all ten tasks and found problems no single task could show: a shared link that loaded the page twice at common laptop widths, the offline case showing the browser's error page, and focus landing behind a full-screen window on phones. All were fixed and checked again.
+- **The final review** looked across all ten build tasks and found problems no single task could show: a shared link that loaded the page twice at common laptop widths, the offline case showing the browser's error page, and focus landing behind a full-screen window on phones. All were fixed and checked again.
 
 ### Result
 - 47 unit tests and 123 browser tests, run at desktop and phone sizes.
@@ -196,7 +198,7 @@ Every task was reviewed before the next one began. Some catches worth noting:
 #### Q13. Should the GitHub repo be public or private?
 > Public, with a clean history.
 
-D18: The code is public on GitHub as one fresh starting commit. Personal details were trimmed from the planning files first, so nothing private is in the public history.
+D18: The code is public on GitHub, starting from one clean commit.
 
 #### Q14. What should the repo be called?
 > anthony-ware-portfolio
@@ -215,17 +217,22 @@ Claude drew four icon directions next to the current set: bold color, two-tone g
 
 D21: Every app gets its own tile color and a solid white picture. White stands out at 4.5:1 or better on every tile, and a test checks it.
 
+### Wording review (11 Dec 2026)
+A first reader from outside software development had questions about the text, so Claude and I went through every line on the site.
+
+D22: Project descriptions and About Me are written in plainer language. Claims were checked against the code along the way: Space Trader's market screen is now described as listing live buy and sell prices, which is what it does. The design links now open public copies on GitHub.
+
 ## All decisions
 
 - **D1.** Run the project as idea, design, prototype, build. *Why:* it mirrors a real client process and becomes a portfolio piece. *Made by:* me.
 - **D2.** Brainstorm in a recorded Q&A. *Why:* it keeps a trail of how decisions were made. *Made by:* me.
-- **D3.** The main audience is recruiters. *Why:* they're who the site needs to convince. *Made by:* me.
+- **D3.** The main audience is recruiters. *Why:* the site is built around what they need to know. *Made by:* me.
 - **D4.** Target role: full stack developer (React, TypeScript, Laravel) with AI build experience. *Why:* every part of the site should support this. *Made by:* me.
 - **D5.** A welcome screen like logging in, then the About Me window opens. *Why:* a memorable first impression with key info up front. *Made by:* me.
-- **D6.** Adding a project means one entry in a list. *Why:* it keeps the site easy to update. *Made by:* Claude, to confirm.
+- **D6.** Adding a project means one entry in a list. *Why:* it keeps the site easy to update. *Made by:* Claude, approved with the design brief.
 - **D7.** Space Trader, Card Log and Northwind each get a desktop icon. *Why:* they match the resume. *Made by:* me.
 - **D8.** Future projects live in a Projects folder in the Start menu. *Why:* room to grow without cluttering the desktop. *Made by:* me.
-- **D9.** Each project window shows the live site plus a short info panel (why, stack, links to code). *Why:* recruiters see the "why," not just the app. *Made by:* Claude, to confirm.
+- **D9.** Each project window shows the live site plus a short info panel (why, stack, links to code). *Why:* recruiters see the "why," not just the app. *Made by:* Claude, approved with the design brief.
 - **D10.** Card Log gets a guest demo: a "Try the demo" button that opens a sample board with no login and resets itself. *Why:* recruiters can drag cards right away instead of hitting an invite-only login. *Made by:* me.
 - **D11.** The proposed desktop contents are approved. About Me's exact content is decided in the Design stage. *Made by:* me.
 - **D12.** Build with Next.js, React, TypeScript and Tailwind on Vercel. *Made by:* me.
@@ -234,7 +241,8 @@ D21: Every app gets its own tile color and a solid white picture. White stands o
 - **D15.** The drafted copy is approved as written. *Made by:* me.
 - **D16.** The prototype is approved as built. *Made by:* me.
 - **D17.** Build with one AI helper per task and an independent AI review after every task, then a final whole-build review. *Made by:* me.
-- **D18.** Publish the code publicly on GitHub with a clean history, after trimming personal details. *Made by:* me.
-- **D19.** On phones, visitors land on a home screen with the profile card instead of inside About Me, as in the approved phone prototype. *Made by:* Claude, to confirm.
-- **D20.** Icon labels sit on a navy backing so they stay readable over the wallpaper. *Made by:* Claude, to confirm.
+- **D18.** Publish the code publicly on GitHub with a clean history. *Made by:* me.
+- **D19.** On phones, visitors land on a home screen with the profile card instead of inside About Me, as in the approved phone prototype. *Made by:* Claude.
+- **D20.** Icon labels sit on a navy backing so they stay readable over the wallpaper. *Made by:* Claude.
 - **D21.** Bold color icons: one tile color per app with a solid white picture. *Why:* each app is quick to spot, even at small sizes. *Made by:* me.
+- **D22.** Plainer wording across the site, with claims checked against the code. *Why:* not every reader is a developer. *Made by:* me.

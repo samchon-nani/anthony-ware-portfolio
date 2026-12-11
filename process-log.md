@@ -36,7 +36,7 @@ What this tells us:
 - **Target role:** full stack web developer with AI build experience.
 - **Stack to show:** React, TypeScript, Laravel, and more (details to come from the resume).
 - **First impression:** a computer-style "log in" welcome that leads into the desktop with About Me already open.
-- **Claude's suggestion (to confirm):** keep the welcome short and skippable (about 1–2 seconds, or one click), so a recruiter reaches the About window right away.
+- **Claude's suggestion:** keep the welcome short and skippable (about 1–2 seconds, or one click), so a recruiter reaches the About window right away.
 - **Why AI experience matters here:** this process log is itself evidence of it, so it should be easy to find on the desktop.
 
 **Q3. Tell me about your 3 projects: link, what it does, and what a recruiter should take away.**
@@ -61,13 +61,13 @@ What this tells us:
 |---|---|---|---|
 | D1 | Run the project as idea → design → prototype → build | Mirrors a real client process and becomes a portfolio piece | Me |
 | D2 | Brainstorm in a recorded Q&A | Keeps a trail of how decisions were made | Me |
-| D3 | Main audience is recruiters | They're who the site needs to convince | Me |
+| D3 | Main audience is recruiters | The site is built around what they need to know | Me |
 | D4 | Target role: full stack dev (React, TypeScript, Laravel) with AI build experience | Every part of the site should support this | Me |
 | D5 | Welcome screen like logging in, then About Me window opens | Memorable first impression with key info up front | Me |
-| D6 | Adding a project = one entry in a list | Keeps the site easy to update | Claude, to confirm |
+| D6 | Adding a project = one entry in a list | Keeps the site easy to update | Claude, approved with the design brief |
 | D7 | Space Trader, Card Log and Northwind each get a desktop icon | They match the resume | Me |
 | D8 | Future projects live in a Projects folder in the Start menu | Room to grow without cluttering the desktop | Me |
-| D9 | Each project window shows the live site plus a short info panel (why, stack, links to code) | Recruiters see the "why," not just the app | Claude, to confirm |
+| D9 | Each project window shows the live site plus a short info panel (why, stack, links to code) | Recruiters see the "why," not just the app | Claude, approved with the design brief |
 | D10 | Card Log gets a guest demo: a "Try the demo" button that opens a sample board with no login and resets itself | Recruiters can drag cards right away instead of hitting an invite-only login | Me |
 
 **Q4. How should a recruiter experience Card Log, since it's invite-only?**
@@ -75,7 +75,7 @@ What this tells us:
 
 Note: the guest demo is built inside the Card Log project, so it's tracked as a separate task from this site.
 
-### Proposed desktop contents (Claude, to confirm)
+### Proposed desktop contents (approved in Q5)
 | Item | Where | What it opens |
 |---|---|---|
 | About Me | Open on load, plus an icon | Name, role, summary, key skills, contact buttons |
@@ -235,7 +235,7 @@ Every task was reviewed before the next one began. Some catches worth noting:
 #### Q13. Should the GitHub repo be public or private?
 > Public, with a clean history.
 
-D18: The code is public on GitHub as one fresh starting commit. Personal details were trimmed from the planning files first, so nothing private is in the public history.
+D18: The code is public on GitHub, starting from one clean commit.
 
 #### Q14. What should the repo be called?
 > anthony-ware-portfolio
@@ -253,3 +253,8 @@ Claude drew four icon directions next to the current set: bold color, two-tone g
 > A, bold color.
 
 D21: Every app gets its own tile color and a solid white picture. White stands out at 4.5:1 or better on every tile, and a test checks it.
+
+### Wording review (11 Dec 2026)
+A first reader from outside software development had questions about the text, so Claude and I went through every line on the site.
+
+D22: Project descriptions and About Me are written in plainer language. Claims were checked against the code along the way: Space Trader's market screen is now described as listing live buy and sell prices, which is what it does. The design links now open public copies on GitHub.

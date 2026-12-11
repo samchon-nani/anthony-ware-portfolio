@@ -3,13 +3,12 @@ import type { Project } from "@/content/types";
 export type FallbackReason = "blocked" | "timeout" | "offline";
 
 /**
- * The line under the title. "blocked" is the approved wording (design/prototype/Fallback.dc.html). The other two
- * causes have no approved wording yet: they are minimal and factual, and wait for the owner's review.
+ * The line under the title, one per cause. "Info" is the label of the button that opens the info panel.
  */
 const REASON_TEXT: Record<FallbackReason, string> = {
-  blocked: "Its site doesn't allow being shown inside another page. Everything else about it is in the panel.",
-  timeout: "The site didn't load in time. Everything else about it is in the panel.",
-  offline: "You appear to be offline, so the site can't load here. Everything else about it is in the panel.",
+  blocked: "This site can't be shown inside this window. You can read about the project under Info.",
+  timeout: "The site took too long to load. You can read about the project under Info.",
+  offline: "You appear to be offline, so the site can't load. You can read about the project under Info.",
 };
 
 /** Shown instead of a live site that can't be shown in a window. Never a blank frame. */

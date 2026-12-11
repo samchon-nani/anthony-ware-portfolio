@@ -73,8 +73,8 @@ export function HowWindow({ processLog, designBrief }: Props) {
               clickable prototype, then the build. Every question, answer and decision is recorded here.
             </p>
             <div className="pw-links">
-              <a className="pw-link" href={designLinks.canvas} target="_blank" rel="noopener noreferrer">
-                Prototype canvas
+              <a className="pw-link" href={designLinks.prototype} target="_blank" rel="noopener noreferrer">
+                Prototype screens
               </a>
               <a className="pw-link" href={designLinks.designSystem} target="_blank" rel="noopener noreferrer">
                 Design System

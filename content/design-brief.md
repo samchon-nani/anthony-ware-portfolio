@@ -1,9 +1,10 @@
 # Desktop Portfolio: Design Brief
 
-**Owner:** Anthony Ware
-**Date:** 6 Dec 2026
-**Status:** Approved by Anthony, 8 Dec 2026
-**Source:** the Q&A recorded in the process log
+- **Owner:** Anthony Ware
+- **Date:** 6 Dec 2026
+- **Status:** Approved by Anthony, 8 Dec 2026
+- **Source:** the Q&A recorded in the process log
+- **Update, 9 Dec 2026:** the site and the Card Log guest demo have both launched. The brief below is kept as it was approved, with notes where things have moved on.
 
 ## 1. Intent
 
@@ -75,7 +76,7 @@ Below tablet width, windows open full screen, one at a time, with a back/close b
 ## 4. Constraints and known risks
 - All 3 sites currently send no headers that block embedding (checked 6 Dec 2026). A future project that does gets the fallback.
 - **Logins inside windows can fail** in browsers that block cookies for embedded sites (Safari especially). Recruiter paths must not need a login inside a window: Space Trader uses its simulator, and Card Log uses the guest demo.
-- **Card Log guest demo is a separate task** in the Card Log project: a "Try the demo" entry that opens a sample board with no login and resets itself. Until it ships, Card Log's window shows the info panel with a short walkthrough (screenshots) and "Request access."
+- **Card Log guest demo is a separate task** (*done, 9 Dec 2026*) in the Card Log project: a "Try the demo" entry that opens a sample board with no login and resets itself. Until it ships, Card Log's window shows the info panel with a short walkthrough (screenshots) and "Request access."
 - Hosting: Vercel, free tier. A custom domain is optional.
 
 ## 5. Approaches considered
@@ -96,7 +97,7 @@ Each stage appends to the process log.
 ## 7. Settled after review
 A reviewer read this brief as the builder. These are the gaps they found and how each was settled. *Claude's call* items are open to change.
 
-1. **Launch doesn't wait for the Card Log guest demo.** *Claude's call.* Each project in the list file has a `mode`: `live` (iframe), `walkthrough` (screenshots + info panel) or `link` (info panel + open in new tab). Card Log starts as `walkthrough`. When the demo ships, changing one word switches it to `live`. "Request access" opens the Contact window. No forms and no backend.
+1. **Launch doesn't wait for the Card Log guest demo.** *Claude's call.* Each project in the list file has a `mode`: `live` (iframe), `walkthrough` (screenshots + info panel) or `link` (info panel + open in new tab). Card Log starts as `walkthrough`. When the demo ships, changing one word switches it to `live`. "Request access" opens the Contact window. No forms and no backend. *Update: the demo shipped on 9 Dec 2026, and Card Log is now `live`.*
 2. **Every window has its own shareable link**, for example `/?open=card-log` or `/projects/card-log`. Opening a link goes straight to the desktop with that window open and skips the welcome screen. Each project gets its own page title and preview image for sharing. *Claude's call.*
 3. **"How I Built This" content:** the process log, this brief and design screenshots are copied into the site's repo as Markdown and images. The public version is a lightly edited copy of the log: same decisions and Q&A, cleaned up for reading. *Claude's call.*
 4. **Design hand-off:** the Design System's colors, fonts and spacing become the site's Tailwind settings directly. The prototype canvas is the visual and interaction reference, and components are rebuilt in React to match it. *Claude's call.*

@@ -89,8 +89,8 @@ describe("embed fallback", () => {
     act(() => {
       vi.advanceTimersByTime(8000);
     });
-    expect(screen.getByText(/didn't load in time/)).toBeInTheDocument();
-    expect(screen.queryByText(/doesn't allow being shown/)).toBeNull();
+    expect(screen.getByText(/took too long to load/)).toBeInTheDocument();
+    expect(screen.queryByText(/can't be shown inside/)).toBeNull();
   });
 
   it("creates no frame, and starts no timer, until the client has settled", () => {

@@ -15,13 +15,13 @@ describe('splitLog', () => {
 
 describe('public process log', () => {
   const raw = read('process-log.md');
-  it('starts with the exact draft marker', () => {
-    expect(raw.split('\n')[0]).toBe("<!-- draft: awaiting Anthony's review -->");
+  it('has no leftover draft notes', () => {
+    expect(raw).not.toMatch(/to confirm|awaiting Anthony|draft:/);
   });
-  it('has the sections the nav needs and decisions D1 to D16', () => {
+  it('has the sections the nav needs and decisions D1 to D22', () => {
     const { sections } = splitLog(raw);
     for (const name of ['Idea', 'Design', 'Build', 'Launch', 'All decisions']) expect(sections).toHaveProperty(name);
-    for (let n = 1; n <= 16; n++) expect(sections['All decisions']).toContain(`**D${n}.**`);
+    for (let n = 1; n <= 22; n++) expect(sections['All decisions']).toContain(`**D${n}.**`);
   });
   it('holds no private details: other emails, phone numbers, local paths or file names', () => {
     for (const text of [raw, read('design-brief.md')]) {
